@@ -12,6 +12,7 @@ Auto-generated table from `servers/*.yaml`. To regenerate after adding entries:
 |---|---|---|---|---|---|
 | [Filesystem](servers/filesystem.yaml) | TypeScript | stdio | none | stable | filesystem, development |
 | [GitHub](servers/github.yaml) | TypeScript | stdio | bearer-token | stable | version-control, development |
+| [SocialMediaScraper](servers/socialmediascraper.yaml) | Node | stdio | api-key | alpha | web, development |
 | [Postgres](servers/postgres.yaml) | TypeScript | stdio | api-key | stable | database, data |
 | [SQLite](servers/sqlite.yaml) | Python | stdio | none | stable | database, data |
 | [Sequential Thinking](servers/sequential-thinking.yaml) | TypeScript | stdio | none | stable | reasoning, ai |
