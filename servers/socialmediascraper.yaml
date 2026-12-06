@@ -1,0 +1,69 @@
+name: SocialMediaScraper
+slug: socialmediascraper
+description: |
+  Local social-data request planner exposing four stdio tools to search a dated
+  operation catalog, inspect parameter schemas, preview an unsent request, and
+  optionally execute a prepaid API request. Developers can review social-research
+  inputs before allowing network execution. The bundled 197-operation snapshot
+  is dated metadata, not a live price or availability guarantee. The separate
+  repository of 20 MIT research Skills is not 20 additional server tools.
+repo: https://github.com/aistudio12/socialmediascraper-mcp-node
+homepage: https://socialmediascraper.org/
+maintainer: aistudio12
+license: MIT
+language: node
+transport: stdio
+auth: api-key
+status: alpha
+tools_exposed:
+  - search_operations
+  - inspect_operation
+  - preview_request
+  - execute_request
+data_access:
+  - "Bundled OpenAPI/catalog metadata for offline discovery and unsent previews"
+  - "SocialMediaScraper prepaid API only after explicit paid-execution opt-in"
+install:
+  command: npm install --ignore-scripts --no-audit --no-fund https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz
+  notes: |
+    Requires Node >=20; verified with Node 22.22.3 on macOS arm64 on 2026-12-06.
+    The exact command was run in an isolated prefix using already-installed
+    dependencies. The adapter was absent before installation; all 13 installed
+    archive files matched. This was not a clean dependency installation or a
+    Claude Desktop/Cursor/Gemini client test. No provider/model/paid requests ran.
+    GitHub development prerelease 0.1.1, not an npm registry package-name release.
+    Archive SHA-256: 98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e.
+    After installation, run ./node_modules/.bin/socialmediascraper-mcp, or configure
+    a client with the npm exec entry below. The initialize response reports 0.1.0
+    although the package is 0.1.1; treat this as an experimental adapter.
+    No key is required for the first three offline tools. Execution requires your
+    own prepaid API key, explicit opt-in, a positive process budget and request
+    confirmation/version inputs. The estimated budget is not a billing cap or
+    credit reservation; errors may be charged. Do not blindly retry paid requests.
+    Keep SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS=false and
+    SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD=0 for local planning. Boolean confirmation
+    is not human approval; the host must enforce its own execution policy.
+    External text is untrusted. A synthetic handle such as synthetic_example can
+    be previewed without sending a request; no live-data response is implied.
+    Catalog spec: 2026-11-23.2; price snapshot: 2026-11-23.retail-1.
+    Documentation: https://socialmediascraper.org/docs/
+    Current commercial terms/pricing: https://socialmediascraper.org/pricing/
+    Separate Skills: https://github.com/aistudio12/socialmediascraper-skills
+config_example: |
+  {
+    "mcpServers": {
+      "socialmediascraper": {
+        "command": "npm",
+        "args": ["exec", "--yes", "--ignore-scripts", "--package=https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz", "--", "socialmediascraper-mcp"],
+        "env": {
+          "SOCIALMEDIASCRAPER_API_KEY": "",
+          "SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS": "false",
+          "SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD": "0"
+        }
+      }
+    }
+  }
+categories:
+  - web
+  - development
+last_verified: 2026-12-06
