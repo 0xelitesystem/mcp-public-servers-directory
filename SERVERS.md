@@ -10,6 +10,7 @@ Auto-generated table from `servers/*.yaml`. To regenerate after adding entries:
 
 | Server | Lang | Transport | Auth | Status | Categories |
 |---|---|---|---|---|---|
+| [Eventtia MCP](servers/eventtia-mcp.yaml) | Remote | http | oauth | stable | productivity, other |
 | [Filesystem](servers/filesystem.yaml) | TypeScript | stdio | none | stable | filesystem, development |
 | [GitHub](servers/github.yaml) | TypeScript | stdio | bearer-token | stable | version-control, development |
 | [Postgres](servers/postgres.yaml) | TypeScript | stdio | api-key | stable | database, data |
@@ -44,3 +45,4 @@ To filter by attribute, search this file:
 - All Python servers: search "Python"
 - All servers requiring auth: search "api-key" OR "bearer-token" OR "oauth"
 - All search-related: search "search,"
+
