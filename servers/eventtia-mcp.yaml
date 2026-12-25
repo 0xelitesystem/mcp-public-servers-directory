@@ -1,0 +1,50 @@
+name: Eventtia MCP
+slug: eventtia-mcp
+description: |
+  Official remote MCP server for Eventtia (com.eventtia/connect) exposing 51 tools
+  to manage events, attendees, registrations, agendas, check-ins, and payments from
+  any AI assistant over Streamable HTTP with OAuth 2.1 dynamic client registration.
+
+repo: https://github.com/Eventtia/connect-mcp-server
+homepage: https://www.eventtia.com/mcp-server/
+maintainer: Eventtia
+license: MIT
+
+language: remote
+transport: http
+auth: oauth
+status: stable
+
+tools_exposed:
+  - list_events
+  - get_event
+  - list_attendees
+  - create_attendee
+  - check_in_attendee
+  - list_registrations
+  - list_activities
+  - list_payments
+data_access:
+  - "Eventtia events, attendees, registrations, agendas, check-ins, and payments via OAuth 2.1 (scope: api_access)"
+
+install:
+  command: "https://connect-mcp.eventtia.com/mcp"
+  notes: |
+    Remote Streamable HTTP MCP server. Connect directly using the endpoint URL
+    https://connect-mcp.eventtia.com/mcp with OAuth 2.1 (dynamic client registration, scope api_access).
+
+config_example: |
+  {
+    "mcpServers": {
+      "eventtia": {
+        "type": "http",
+        "url": "https://connect-mcp.eventtia.com/mcp"
+      }
+    }
+  }
+
+categories:
+  - productivity
+  - other
+
+last_verified: 2026-12-25
