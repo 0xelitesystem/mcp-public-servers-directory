@@ -1,0 +1,38 @@
+name: The Jobs API
+slug: the-jobs-api
+description: |
+  Search job postings by title, city and remote status. A local stdio server
+  calls the public API for a daily sample of 500 US postings. With an account
+  key, a client can also fetch a specific job or compare posting counts.
+repo: https://github.com/thejobsapi/mcp-server
+homepage: https://thejobsapi.com
+maintainer: thejobsapi
+license: MIT
+language: node
+transport: stdio
+auth: api-key
+status: stable
+tools_exposed:
+  - list_search_options
+  - search_jobs
+  - get_job
+  - job_stats
+  - suggest_cities
+data_access:
+  - Calls to api.thejobsapi.com and public city indexes
+install:
+  command: npx -y --package=https://github.com/thejobsapi/mcp-server/releases/download/v1.1.0/thejobsapi-mcp-1.1.0.tgz thejobsapi-mcp
+  notes: Use Node.js 20 or newer. Demo search needs no key. Set THEJOBSAPI_KEY in the client environment for account calls.
+config_example: |
+  {
+    "mcpServers": {
+      "thejobsapi": {
+        "command": "npx",
+        "args": ["-y", "--package=https://github.com/thejobsapi/mcp-server/releases/download/v1.1.0/thejobsapi-mcp-1.1.0.tgz", "thejobsapi-mcp"]
+      }
+    }
+  }
+categories:
+  - search
+  - web
+last_verified: 2026-12-30
